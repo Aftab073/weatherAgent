@@ -1,3 +1,4 @@
+# Chain Of Thought Prompting
 from dotenv import load_dotenv
 from openai import OpenAI
 import requests
@@ -16,6 +17,10 @@ client = OpenAI(
     base_url=BASE_URL,
 )
 
+def run_command(cmd: str):
+    result = os.system(cmd)
+    return result
+
 
 def get_weather(city: str):
     url = f"https://wttr.in/{city.lower()}?format=%C+%t"
@@ -28,6 +33,7 @@ def get_weather(city: str):
 
 available_tools = {
     "get_weather": get_weather,
+    "run_command": run_command
 }
 
 
@@ -49,6 +55,7 @@ SYSTEM_PROMPT = """
 
     Available Tools:
     - get_weather(city: str): Takes city name as an input string and returns the weather info about the city.
+    - run_command(cmd: str): Takes a system linux command as string and executes the command on user's system and returns the output from that command
     
     Example 1:
     START: Hey, Can you solve 2 + 3 * 5 / 10
@@ -72,7 +79,7 @@ SYSTEM_PROMPT = """
     PLAN: { "step": "TOOL": "tool": "get_weather", "input": "delhi" }
     PLAN: { "step": "OBSERVE": "tool": "get_weather", "output": "The temp of delhi is cloudy with 20 C" }
     PLAN: { "step": "PLAN": "content": "Great, I got the weather info about delhi" }
-    OUTPUT: { "step": "OUTPUT": "content": "The current weather in delhi is 20 C with some cloudy sky." }
+    OUTPUT: { "step": "OUTPUT": "content": "The cuurent weather in delhi is 20 C with some cloudy sky." }
     
 """
 
